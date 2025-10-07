@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdelScott Innocent Phiri | Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --gray: #95a5a6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Hero Section with Carousel */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+        }
+        
+        .carousel {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        
+        .carousel-slide.active {
+            opacity: 1;
+        }
+        
+        .slide-content {
+            max-width: 800px;
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 2rem;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .slide-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .slide-content p {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.3);
+            border: none;
+            color: white;
+            font-size: 2rem;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        
+        .carousel-btn:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+        
+        .carousel-btn.prev {
+            left: 20px;
+        }
+        
+        .carousel-btn.next {
+            right: 20px;
+        }
+        
+        .carousel-indicators {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+        
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .indicator.active {
+            background: white;
+        }
+        
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 1.5rem 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid white;
+            margin: 0 auto 1rem;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .contact-info span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .personal-details {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        section {
+            padding: 3rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--secondary);
+        }
+        
+        .skills-grid, .languages-grid, .accomplishments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .experience-item, .education-item, .accomplishment-item {
+            margin-bottom: 1.5rem;
+        }
+        
+        .experience-item h3, .education-item h3 {
+            color: var(--secondary);
+        }
+        
+        .date-location {
+            color: var(--gray);
+            font-style: italic;
+            margin: 0.5rem 0;
+        }
+        
+        ul {
+            padding-left: 1.5rem;
+        }
+        
+        li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .academic-achievements {
+            background-color: var(--light);
+            padding: 2rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+        }
+        
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        
+        .results-table th, .results-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .results-table th {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .results-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+        
+        @media (max-width: 768px) {
+            .skills-grid, .languages-grid, .accomplishments-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .personal-details {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.5rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .slide-content h1 {
+                font-size: 2rem;
+            }
+            
+            .slide-content p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section with Carousel -->
+    <section class="hero">
+        <div class="carousel">
+            <!-- Slide 1: Introduction -->
+            <div class="carousel-slide active">
+                <div class="slide-content">
+                    <h1>AdelScott Innocent Phiri</h1>
+                    <p>Aspiring Professional with Strong Academic Background</p>
+                    <p>Grade 12 Certificate with 8 Distinctions</p>
+                    <div class="contact-info">
+                        <span><i class="fas fa-phone"></i> 0973628382</span>
+                        <span><i class="fas fa-envelope"></i> edelscottid22@gmail.com</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Lusaka, Zambia</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 2: Academic Achievements -->
+            <div class="carousel-slide">
+                <div class="slide-content">
+                    <h1>Academic Excellence</h1>
+                    <p>Grade 12 Certificate with outstanding results</p>
+                    <p>8 subjects with Distinctions including English, Mathematics, and Sciences</p>
+                    <p>Overall best student in four subjects at Hillcrest National Technical Secondary</p>
+                </div>
+            </div>
+            
+            <!-- Slide 3: Leadership & Activities -->
+            <div class="carousel-slide">
+                <div class="slide-content">
+                    <h1>Leadership & Extracurricular</h1>
+                    <p>Religious Captain & Debate Chairperson at Hillcrest</p>
+                    <p>Poetry Club President and School Council Member</p>
+                    <p>Alexander Pushkin Poetry Recital Award Winner</p>
+                </div>
+            </div>
+            
+            <!-- Slide 4: Programs & Recognition -->
+            <div class="carousel-slide">
+                <div class="slide-content">
+                    <h1>Programs & Recognition</h1>
+                    <p>Selected for EducationUSA Program (1 of 50 from 2000+ applicants)</p>
+                    <p>Student of Russian Engineering School</p>
+                    <p>Awarded for Russian International Dictation Contest</p>
+                </div>
+            </div>
+            
+            <!-- Navigation Buttons -->
+            <button class="carousel-btn prev"><i class="fas fa-chevron-left"></i></button>
+            <button class="carousel-btn next"><i class="fas fa-chevron-right"></i></button>
+            
+            <!-- Indicators -->
+            <div class="carousel-indicators">
+                <div class="indicator active"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rest of the portfolio content -->
+    <header>
+        <div class="container">
+            <div class="profile-img">AS</div>
+            <h1>ADELSCOTT INNOCENT PHIRI</h1>
+            <div class="contact-info">
+                <span><i class="fas fa-phone"></i> 0973628382</span>
+                <span><i class="fas fa-envelope"></i> edelscottid22@gmail.com</span>
+                <span><i class="fas fa-map-marker-alt"></i> Lusaka, Zambia</span>
+            </div>
+            <div class="personal-details">
+                <span><strong>Date of Birth:</strong> 22/10/2006</span>
+                <span><strong>Place of Birth:</strong> Petauke</span>
+            </div>
+        </div>
+    </header>
+
+    <section id="summary">
+        <div class="container">
+            <h2>Summary</h2>
+            <div class="card">
+                <p>I am a highly-motivated gentleman with desire to take on new challenges. Strong work ethic, adaptability, and exceptional interpersonal skills. Adept at working effectively unsupervised and quickly mastering new skills.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <h2>Skills</h2>
+            <div class="skills-grid">
+                <div class="card">
+                    <h3>Professional Skills</h3>
+                    <ul>
+                        <li>Excellent communication skills</li>
+                        <li>Good problem solving and management abilities</li>
+                        <li>Strong work ethic</li>
+                        <li>Adaptability</li>
+                        <li>Exceptional interpersonal skills</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Languages</h3>
+                    <ul>
+                        <li>Nyanja</li>
+                        <li>English</li>
+                        <li>Bemba</li>
+                        <li>Russian - A1</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <div class="container">
+            <h2>Experience</h2>
+            <div class="experience-item card">
+                <h3>Poultry - Family Business</h3>
+                <div class="date-location">June 2020 - June 2022 | Petauke, Zambia</div>
+                <ul>
+                    <li>Provided excellent service and attention to customers when face-to-face or through phone conversations</li>
+                    <li>Worked with cross-functional teams to achieve goals</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <div class="container">
+            <h2>Education & Training</h2>
+            <div class="education-item card">
+                <h3>Grade 12 Certificate</h3>
+                <div class="date-location">Hillcrest National Technical Secondary, Livingstone | November 2024</div>
+                <ul>
+                    <li>Member of the School Council</li>
+                    <li>Member of Anti-Corruption commission</li>
+                    <li>Drummer of the Marist Band</li>
+                    <li>Member of Press Club</li>
+                    <li>Overall best student in Four subjects including English and computer studies</li>
+                </ul>
+            </div>
+            <div class="education-item card">
+                <h3>Grade 9 Certificate</h3>
+                <div class="date-location">Chassa Secondary, Sinda | December 2021</div>
+            </div>
+            <div class="education-item card">
+                <h3>Grade 7 Certificate</h3>
+                <div class="date-location">Petauke Primary, Petauke | December 2019</div>
+                <ul>
+                    <li>Best pupil at grade 7</li>
+                    <li>First position at 'Sostaz quiz' 2019 held at Minga Day</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="accomplishments">
+        <div class="container">
+            <h2>Accomplishments</h2>
+            <div class="accomplishments-grid">
+                <div class="accomplishment-item card">
+                    <h3>Awards & Competitions</h3>
+                    <ul>
+                        <li>Alexander Pushkin poetry Recital Award, 2024</li>
+                        <li>2023 and 2024 Zambia environmental Management Authority Debate competition</li>
+                        <li>Awarded for the Russian international dictation contest</li>
+                    </ul>
+                </div>
+                <div class="accomplishment-item card">
+                    <h3>Programs & Selections</h3>
+                    <ul>
+                        <li>Selected as 1 of 50 Scholars out of 2000+ applicants for the EducationUSA program</li>
+                        <li>Selected as a student of the Russian Engineering School</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="activities">
+        <div class="container">
+            <h2>Activities & Leadership</h2>
+            <div class="card">
+                <h3>Interests & Activities</h3>
+                <ul>
+                    <li>Reading nonfiction books and writing poems</li>
+                    <li>Socializing with family and friends</li>
+                    <li>Volunteering - Hope faith love Charity organization</li>
+                </ul>
+                
+                <h3 style="margin-top: 1.5rem;">Leadership Positions (Hillcrest Secondary)</h3>
+                <ul>
+                    <li>Religious Captain: 2023-24</li>
+                    <li>Debate Chairperson: 2023-24</li>
+                    <li>School Fellowship Treasurer: 2024</li>
+                    <li>Poetry Club President: 2024</li>
+                    <li>Hillcrest football team left back</li>
+                    <li>Hillcrest Bread of life fellowship Chairperson, 2022-2024</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="academic-achievements">
+        <div class="container">
+            <h2>Academic Achievements</h2>
+            <div class="academic-achievements">
+                <h3>EXAMINATIONS COUNCIL OF ZAMBIA</h3>
+                <p><strong>CANDIDATE:</strong> 190400830247 - PHIRI INNOCENT.A</p>
+                <p><strong>SCHOOL CERTIFICATE EXAMINATION</strong></p>
+                <p><strong>CENTRE:</strong> 3012 - HILLCREST SECONDARY TECHNICAL</p>
+                <p><strong>EXAMINATION YEAR:</strong> 2024</p>
+                <p><strong>RESULTS SLIP:</strong> 5322705</p>
+                
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>SUBJECT</th>
+                            <th>GRADE</th>
+                            <th>STANDARD</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>ENGLISH LANGUAGE</td>
+                            <td>ONE</td>
+                            <td>DISTINCTION</td>
+                        </tr>
+                        <tr>
+                            <td>CIVIC EDUCATION</td>
+                            <td>ONE</td>
+                            <td>DISTINCTION</td>
+                        </tr>
+                        <tr>
+                            <td>GEOGRAPHY</td>
+                            <td>ONE</td>
+                            <td>DISTINCTION</td>
+                        </tr>
+                        <tr>
+                            <td>MATHEMATICS</td>
+                            <td>ONE</td>
+                            <td>DISTINCTION</td>
+                        </tr>
+                        <tr>
+                            <td>ADDITIONAL MATHEMATICS</td>
+                            <td>TWO</td>
+                            <td>DISTINCTION</td>
+                        </tr>
+                        <tr>
+                            <td>PHYSICS</td>
+                            <td>TWO</td>
+                            <td>DISTINCTION</td>
+                        </tr>
+                        <tr>
+                            <td>CHEMISTRY</td>
+                            <td>TWO</td>
+                            <td>DISTINCTION</td>
+                        </tr>
+                        <tr>
+                            <td>BIOLOGY</td>
+                            <td>ONE</td>
+                            <td>DISTINCTION</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <p style="margin-top: 1rem;"><strong>NUMBER OF SUBJECTS RECORDED:</strong> 8</p>
+                <p><strong>NUMBER OF SUBJECTS PASSED:</strong> 8</p>
+                <p><strong>CERTIFICATE RESULT:</strong> SCHOOL CERTIFICATE</p>
+                
+                <p style="margin-top: 1rem; font-style: italic;">
+                    THIS RESULTS SLIP IS NOT A CERTIFICATE. THE EXAMINATIONS COUNCIL OF ZAMBIA RESERVES THE RIGHT TO CORRECT
+                    THE INFORMATION GIVEN ON THE RESULTS SLIP WHICH WILL BE CONFIRMED BY THE ISSUANCE OF A CERTIFICATE.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="references">
+        <div class="container">
+            <h2>References</h2>
+            <div class="card">
+                <h3>Pastor Teddy Mundia</h3>
+                <p><i class="fas fa-phone"></i> +260977751056</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 BitKing00. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Carousel functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.carousel-slide');
+            const indicators = document.querySelectorAll('.indicator');
+            const prevBtn = document.querySelector('.carousel-btn.prev');
+            const nextBtn = document.querySelector('.carousel-btn.next');
+            let currentSlide = 0;
+            
+            // Function to show a specific slide
+            function showSlide(index) {
+                // Hide all slides
+                slides.forEach(slide => slide.classList.remove('active'));
+                indicators.forEach(indicator => indicator.classList.remove('active'));
+                
+                // Show the selected slide
+                slides[index].classList.add('active');
+                indicators[index].classList.add('active');
+                currentSlide = index;
+            }
+            
+            // Next slide function
+            function nextSlide() {
+                let nextIndex = (currentSlide + 1) % slides.length;
+                showSlide(nextIndex);
+            }
+            
+            // Previous slide function
+            function prevSlide() {
+                let prevIndex = (currentSlide - 1 + slides.length) % slides.length;
+                showSlide(prevIndex);
+            }
+            
+            // Event listeners for buttons
+            nextBtn.addEventListener('click', nextSlide);
+            prevBtn.addEventListener('click', prevSlide);
+            
+            // Event listeners for indicators
+            indicators.forEach((indicator, index) => {
+                indicator.addEventListener('click', () => showSlide(index));
+            });
+            
+            // Auto-advance slides every 5 seconds
+            setInterval(nextSlide, 5000);
+        });
+    </script>
+</body>
+</html>
